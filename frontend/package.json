@@ -13,6 +13,8 @@
       "format:check": "prettier --check ."
    },
    "dependencies": {
+      "@tanstack/react-query": "^5.108.4",
+      "@tanstack/react-query-devtools": "^5.108.4",
       "lucide-react": "^1.45.0",
       "react": "^19.2.8",
       "react-dom": "^19.2.8",
