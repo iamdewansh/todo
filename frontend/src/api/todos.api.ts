@@ -1,7 +1,7 @@
 import { api } from '@/lib/axios.ts';
 
 const getTodos = async () => {
-   const { data } = await api('/?limit=5');
+   const { data } = await api.get('/get-todos', { withCredentials: true });
    return data;
 };
 
