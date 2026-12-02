@@ -1,12 +1,18 @@
 import type { Task } from '@/types/tasks';
 import TaskItem from './TaskItem';
 import { useTodos } from '@/hooks/todo.hooks';
+import { dotStream } from 'ldrs';
+dotStream.register();
 
 export default function TaskList() {
    const { data, isLoading, isError } = useTodos();
 
    if (isLoading) {
-      return <div>Loading....</div>;
+      return (
+         <div className="flex justify-center mt-14">
+            <l-dot-stream size="60" speed="2.5" color="white"></l-dot-stream>
+         </div>
+      );
    }
    if (isError) {
       return <div>Unable to fetch Todos, try reloading page.</div>;
