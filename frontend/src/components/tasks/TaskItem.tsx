@@ -4,10 +4,10 @@ import PriorityBadge from './PriorityBadge';
 import { useEffect, useRef, useState } from 'react';
 
 interface TaskItemProps {
-   task: Task;
+   todo: Task;
 }
 
-export default function TaskItem({ task }: TaskItemProps) {
+export default function TaskItem({ todo }: TaskItemProps) {
    const [menuOpen, setMenuOpen] = useState(false);
 
    const menuRef = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export default function TaskItem({ task }: TaskItemProps) {
       >
          <input
             type="checkbox"
-            checked={task.completed}
+            checked={todo.completed}
             className="
           mt-1
           h-4 w-4
@@ -49,10 +49,10 @@ export default function TaskItem({ task }: TaskItemProps) {
             <p
                className={`
             text-sm
-            ${task.completed ? 'text-muted line-through' : 'text-foreground'}
+            ${todo.completed ? 'text-muted line-through' : 'text-foreground'}
           `}
             >
-               {task.title}
+               {todo.task}
             </p>
 
             <div
@@ -62,7 +62,7 @@ export default function TaskItem({ task }: TaskItemProps) {
             gap-2
           "
             >
-               <PriorityBadge priority={task.priority} />
+               <PriorityBadge priority={todo.priority} />
             </div>
          </div>
 
@@ -94,7 +94,7 @@ export default function TaskItem({ task }: TaskItemProps) {
                   <button
                      type="button"
                      onClick={() => {
-                        // onEdit(task);
+                        // onEdit(todo);
                         setMenuOpen(false);
                      }}
                      className="
@@ -111,7 +111,7 @@ export default function TaskItem({ task }: TaskItemProps) {
                   <button
                      type="button"
                      onClick={() => {
-                        // onDelete(task.id);
+                        // onDelete(todo.id);
                         setMenuOpen(false);
                      }}
                      className="
