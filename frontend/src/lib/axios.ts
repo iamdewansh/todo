@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-   baseURL: 'https://dummyjson.com/todos?limit=5',
+   baseURL: 'http://localhost:4000',
 });
 
 export { api };
