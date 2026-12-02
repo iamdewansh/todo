@@ -15,7 +15,7 @@ export default function TaskList() {
       );
    }
    if (isError) {
-      return <div>Unable to fetch Todos, try reloading page.</div>;
+      return <div className='flex justify-center mt-14'>Unable to fetch Todos, try reloading page.</div>;
    }
 
    if (!data.data.length) {
