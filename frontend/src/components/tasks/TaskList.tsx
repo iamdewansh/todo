@@ -1,12 +1,18 @@
 import type { Task } from '@/types/tasks';
 import TaskItem from './TaskItem';
+import { useTodos } from '@/hooks/todo.hooks';
 
-interface TaskListProps {
-   tasks: Task[];
-}
+export default function TaskList() {
+   const { data, isLoading, isError } = useTodos();
 
-export default function TaskList({ tasks }: TaskListProps) {
-   if (!tasks.length) {
+   if (isLoading) {
+      return <div>Loading....</div>;
+   }
+   if (isError) {
+      return <div>Unable to fetch Todos. Try reloading page</div>;
+   }
+
+   if (!data.data.length) {
       return (
          <div
             className="
@@ -31,8 +37,8 @@ export default function TaskList({ tasks }: TaskListProps) {
         bg-surface-elevated
       "
       >
-         {tasks.map((task) => (
-            <TaskItem key={task.id} task={task} />
+         {data.data.map((task: Task) => (
+            <TaskItem key={task.id} todo={task} />
          ))}
       </section>
    );
