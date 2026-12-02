@@ -9,7 +9,7 @@ export default function TaskList() {
       return <div>Loading....</div>;
    }
    if (isError) {
-      return <div>Unable to fetch Todos. Try reloading page</div>;
+      return <div>Unable to fetch Todos, try reloading page.</div>;
    }
 
    if (!data.data.length) {
@@ -23,7 +23,7 @@ export default function TaskList() {
                text-center
             "
          >
-            <p className="text-muted">No tasks yet.</p>
+            <p className="text-muted">No tasks.</p>
          </div>
       );
    }
