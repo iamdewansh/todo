@@ -10,7 +10,7 @@ const verifyToken = asyncHandler(async (req, res, next) => {
 	);
 	const token = req.cookies?.accessToken;
 	if (!token) {
-		throw new ApiError(401, 'Token missing');
+		throw new ApiError(401, 'Unauthorized request');
 	}
 	const { payload } = await jwtVerify(token, JKWS, {
 		algorithms: ['ES256'],
