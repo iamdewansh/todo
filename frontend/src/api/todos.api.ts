@@ -2,7 +2,7 @@ import { api } from '@/lib/axios.ts';
 
 const getTodos = async () => {
    const { data } = await api.get('/get-todos', { withCredentials: true });
-   return data;
+   return data.data;
 };
 
 const editTodo = async (id: Number) => {
