@@ -2,10 +2,11 @@ import type { Task } from '@/types/tasks';
 import TaskItem from './TaskItem';
 import { useTodos } from '@/hooks/todo.hooks';
 import { dotStream } from 'ldrs';
+import axios from 'axios';
 dotStream.register();
 
 export default function TaskList() {
-   const { data, isLoading, isError } = useTodos();
+   const { data, isLoading, isError, error } = useTodos();
 
    if (isLoading) {
       return (
@@ -15,10 +16,26 @@ export default function TaskList() {
       );
    }
    if (isError) {
-      return <div className='flex justify-center mt-14'>Unable to fetch Todos, try reloading page.</div>;
+      let message = 'Something went wrong. Please try again later.';
+      if (axios.isAxiosError(error)) {
+         const status = error.response?.status;
+
+         if (status === 401) {
+            message = 'Please log in to view your todos';
+         } else if (status === 404) {
+            message = 'Unable to find todos';
+         } else if (!error.response) {
+            message = 'Unable to connect to the server. Check your internet connection.';
+         } else {
+            message = error.response.data?.message || error.message;
+         }
+      } else if (error instanceof Error) {
+         message = error.message;
+      }
+      return <div className="flex justify-center mt-14">{message}</div>;
    }
 
-   if (!data.data.length) {
+   if (!data.length) {
       return (
          <div
             className="
@@ -43,7 +60,7 @@ export default function TaskList() {
         bg-surface-elevated
       "
       >
-         {data.data.map((task: Task) => (
+         {data.map((task: Task) => (
             <TaskItem key={task.id} todo={task} />
          ))}
       </section>
