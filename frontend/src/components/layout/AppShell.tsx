@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import TopNav from './TopNav.tsx';
 
 interface AppShellProps {
