@@ -25,7 +25,7 @@ export default function TaskList() {
          } else if (status === 404) {
             message = 'Unable to find todos';
          } else if (!error.response) {
-            message = 'Unable to connect to the server. Check your internet connection.';
+            message = 'Unable to connect to the server.';
          } else {
             message = error.response.data?.message || error.message;
          }
