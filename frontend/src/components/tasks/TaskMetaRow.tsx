@@ -3,7 +3,7 @@ import PrioritySelector from './PrioritySelector';
 import type { Priority } from '@/types/tasks';
 
 export default function TaskMetaRow() {
-   const [priority, setPriority] = useState<Priority>('medium');
+   const [priority, setPriority] = useState<Priority>('low');
 
    return (
       <div
