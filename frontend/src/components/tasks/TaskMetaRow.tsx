@@ -1,10 +1,18 @@
-import { useState } from 'react';
-import PrioritySelector from './PrioritySelector';
 import type { Priority } from '@/types/tasks';
+import PrioritySelector from './PrioritySelector';
 
-export default function TaskMetaRow() {
-   const [priority, setPriority] = useState<Priority>('low');
-
+interface metaRowProps {
+   priority: Priority;
+   setPriority: (priority: Priority) => void;
+   handleSubmit: () => void;
+   mutationStatePending: boolean;
+}
+export default function TaskMetaRow({
+   handleSubmit,
+   mutationStatePending,
+   priority,
+   setPriority,
+}: metaRowProps) {
    return (
       <div
          className="
@@ -35,7 +43,14 @@ export default function TaskMetaRow() {
           text-primary-foreground
           transition-colors
           hover:bg-primary-hover
+
+          disabled:cursor-not-allowed
+          disabled:bg-muted
+          disabled:text-muted-foreground
+          disabled:opacity-60
         "
+            onClick={handleSubmit}
+            disabled={mutationStatePending}
          >
             Add Task
          </button>
