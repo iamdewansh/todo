@@ -1,7 +1,8 @@
 import { api } from '@/lib/axios.ts';
+import type { Task } from '@/types/tasks';
 
 const getTodos = async () => {
-   const { data } = await api.get('/get-todos', { withCredentials: true });
+   const { data } = await api.get('/get-todos');
    return data.data;
 };
 
@@ -19,13 +20,13 @@ const delteTodo = async (id: Number) => {
    return data;
 };
 
-type todoObj = {
-   todo: string;
-   completed: boolean;
-   userId: Number;
-};
-const createTodo = async ({ todo, completed, userId }: todoObj) => {
-   const { data } = await api.post('/add', { todo, completed, userId });
+// type todoObj = {
+//    todo: string;
+//    completed: boolean;
+//    userId: Number;
+// };
+const createTodo = async ({ task, priority }: Pick<Task, 'task' | 'priority'>) => {
+   const { data } = await api.post('/add-todo', { task, priority, false: Boolean });
    return data;
 };
 
