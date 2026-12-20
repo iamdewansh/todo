@@ -20,11 +20,6 @@ const delteTodo = async (id: Number) => {
    return data;
 };
 
-// type todoObj = {
-//    todo: string;
-//    completed: boolean;
-//    userId: Number;
-// };
 const createTodo = async ({ task, priority }: Pick<Task, 'task' | 'priority'>) => {
    const { data } = await api.post('/add-todo', { task, priority, false: Boolean });
    return data;
