@@ -24,7 +24,6 @@ const useCreateTodo = () => {
    return useMutation({
       mutationFn: createTodo,
       onSuccess: () => {
-         console.log('done creating todo');
          queryClient.invalidateQueries({ queryKey: ['todos'] });
       },
    });
