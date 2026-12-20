@@ -1,19 +1,43 @@
-import TaskInput from "./TaskInput";
-import TaskMetaRow from "./TaskMetaRow";
+import TaskInput from './TaskInput';
+import TaskMetaRow from './TaskMetaRow';
+import { useState } from 'react';
+import type { Priority } from '@/types/tasks';
+import { useCreateTodo } from '@/hooks/todo.hooks';
 
 export default function TaskCreationCard() {
-  return (
-    <section
-      className="
+   const [priority, setPriority] = useState<Priority>('low');
+   const [task, setTask] = useState('');
+   const { mutate, isPending } = useCreateTodo();
+
+   function handleSubmit() {
+      if (!task.trim().length) return;
+      mutate(
+         { task, priority },
+         {
+            onSuccess: () => {
+               setTask('');
+               setPriority('low');
+            },
+         },
+      );
+   }
+
+   return (
+      <section
+         className="
         rounded-lg
         border border-border
         bg-surface-elevated
-        
       "
-    >
-      <TaskInput />
+      >
+         <TaskInput task={task} setTask={setTask} />
 
-      <TaskMetaRow />
-    </section>
-  );
+         <TaskMetaRow
+            handleSubmit={handleSubmit}
+            mutationStatePending={isPending}
+            priority={priority}
+            setPriority={setPriority}
+         />
+      </section>
+   );
 }
