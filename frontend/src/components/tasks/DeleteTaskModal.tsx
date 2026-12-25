@@ -2,11 +2,17 @@ import type { Task } from '@/types/tasks';
 
 interface DeleteTaskModalProps {
    task: Task | null;
+   pending: boolean;
    onClose: () => void;
    onConfirm: () => void;
 }
 
-export default function DeleteTaskModal({ task, onClose, onConfirm }: DeleteTaskModalProps) {
+export default function DeleteTaskModal({
+   task,
+   pending,
+   onClose,
+   onConfirm,
+}: DeleteTaskModalProps) {
    console.log(task);
    if (!task) return null;
 
@@ -24,7 +30,7 @@ export default function DeleteTaskModal({ task, onClose, onConfirm }: DeleteTask
             <h2 className="text-lg font-medium">Delete Task</h2>
 
             <p className="mt-2 text-sm text-muted">
-               Are you sure you want to delete "{task.title}"?
+               Are you sure you want to delete "{task.task}"?
             </p>
 
             <div className="mt-6 flex justify-end gap-3">
@@ -46,7 +52,12 @@ export default function DeleteTaskModal({ task, onClose, onConfirm }: DeleteTask
                     bg-destructive
                     px-4 py-2
                     text-white
+
+                     disabled:cursor-not-allowed
+                     disabled:text-muted-foreground
+                     disabled:opacity-60
                     "
+                  disabled={pending}
                >
                   Delete
                </button>
