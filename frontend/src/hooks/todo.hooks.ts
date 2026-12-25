@@ -40,4 +40,4 @@ const useDeleteTodo = () => {
    });
 };
 
-export { useTodos, useCreateTodo };
+export { useTodos, useCreateTodo, useDeleteTodo };
