@@ -15,7 +15,7 @@ router.use(verifyToken);
 router.get('/get-todos', viewTodos);
 router.post('/add-todo', addTodo);
 router.patch('/toggle-completion-status', toggleCompletionStatus);
-router.put('/delete-todo', deleteTodo);
+router.delete('/delete-todo', deleteTodo);
 router.put('/edit-todo', editTodo);
 
 export default router;
