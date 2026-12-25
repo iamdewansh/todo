@@ -30,7 +30,8 @@ export default function DeleteTaskModal({
             <h2 className="text-lg font-medium">Delete Task</h2>
 
             <p className="mt-2 text-sm text-muted">
-               Are you sure you want to delete "{task.task}"?
+               Are you sure you want to delete ?
+               <br /> " {task.task} "
             </p>
 
             <div className="mt-6 flex justify-end gap-3">
