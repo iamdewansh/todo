@@ -15,7 +15,7 @@ const editTodo = async (id: Number) => {
    return data;
 };
 
-const delteTodo = async (id: Number) => {
+const deleteTodo = async (id: Number) => {
    const { data } = await api.delete(`${id}`);
    return data;
 };
@@ -25,4 +25,4 @@ const createTodo = async ({ task, priority }: Pick<Task, 'task' | 'priority'>) =
    return data;
 };
 
-export { getTodos, editTodo, delteTodo, createTodo };
+export { getTodos, editTodo, deleteTodo, createTodo };
