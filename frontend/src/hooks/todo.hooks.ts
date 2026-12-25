@@ -1,4 +1,4 @@
-import { createTodo, getTodos } from '@/api/todos.api.ts';
+import { createTodo, deleteTodo, getTodos } from '@/api/todos.api.ts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 
@@ -23,6 +23,17 @@ const useCreateTodo = () => {
 
    return useMutation({
       mutationFn: createTodo,
+      onSuccess: () => {
+         queryClient.invalidateQueries({ queryKey: ['todos'] });
+      },
+   });
+};
+
+const useDeleteTodo = () => {
+   const queryClient = useQueryClient();
+
+   return useMutation({
+      mutationFn: deleteTodo,
       onSuccess: () => {
          queryClient.invalidateQueries({ queryKey: ['todos'] });
       },
