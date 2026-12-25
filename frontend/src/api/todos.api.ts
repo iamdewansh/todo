@@ -16,7 +16,11 @@ const editTodo = async (id: Number) => {
 };
 
 const deleteTodo = async (id: Number) => {
-   const { data } = await api.delete(`${id}`);
+   const { data } = await api.delete(`/delete-todo`, {
+      data: {
+         todoId: id,
+      },
+   });
    return data;
 };
 

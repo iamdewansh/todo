@@ -2,6 +2,9 @@ import { MoreHorizontal } from 'lucide-react';
 import type { Task } from '@/types/tasks';
 import PriorityBadge from './PriorityBadge';
 import { useEffect, useRef, useState } from 'react';
+import EditTaskModal from './EditTaskModal';
+import DeleteTaskModal from './DeleteTaskModal';
+import { useDeleteTodo } from '@/hooks/todo.hooks';
 
 interface TaskItemProps {
    todo: Task;
@@ -9,8 +12,23 @@ interface TaskItemProps {
 
 export default function TaskItem({ todo }: TaskItemProps) {
    const [menuOpen, setMenuOpen] = useState(false);
-
+   const [deleteOpen, setDeleteOpen] = useState(false);
+   // const [editOpen, setEditOpen] = useState(false);
    const menuRef = useRef<HTMLDivElement>(null);
+   const { mutate, isPending } = useDeleteTodo();
+
+   function onClose() {
+      // setEditOpen(false);
+      setDeleteOpen(false);
+   }
+
+   function onConfirm() {
+      mutate(Number(todo.id), {
+         onSuccess: () => {
+            setDeleteOpen(false);
+         },
+      });
+   }
    useEffect(() => {
       function handleClickOutside(event: MouseEvent) {
          if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -94,7 +112,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
                   <button
                      type="button"
                      onClick={() => {
-                        // onEdit(todo);
+                        // setEditOpen(true);
                         setMenuOpen(false);
                      }}
                      className="
@@ -111,7 +129,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
                   <button
                      type="button"
                      onClick={() => {
-                        // onDelete(todo.id);
+                        setDeleteOpen(true);
                         setMenuOpen(false);
                      }}
                      className="
@@ -125,6 +143,15 @@ export default function TaskItem({ todo }: TaskItemProps) {
                      Delete
                   </button>
                </div>
+            )}
+            {/* {editOpen && <EditTaskModal task={todo} onClose={onClose} onSave={}/>} */}
+            {deleteOpen && (
+               <DeleteTaskModal
+                  task={todo}
+                  pending={isPending}
+                  onClose={onClose}
+                  onConfirm={onConfirm}
+               />
             )}
          </div>
       </div>
