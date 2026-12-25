@@ -54,7 +54,6 @@ export default function TaskList() {
    return (
       <section
          className="
-        overflow-hidden
         rounded-lg
         border border-border
         bg-surface-elevated
