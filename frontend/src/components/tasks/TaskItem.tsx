@@ -29,9 +29,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
          },
       });
    }
-   function onSave() {
-      
-   }
+
    useEffect(() => {
       function handleClickOutside(event: MouseEvent) {
          if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -147,7 +145,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
                   </button>
                </div>
             )}
-            {editOpen && <EditTaskModal todo={todo} onClose={onClose} onSave={onSave} />}
+            {editOpen && <EditTaskModal todo={todo} onClose={onClose} />}
             {deleteOpen && (
                <DeleteTaskModal
                   task={todo}
