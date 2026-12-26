@@ -13,12 +13,12 @@ interface TaskItemProps {
 export default function TaskItem({ todo }: TaskItemProps) {
    const [menuOpen, setMenuOpen] = useState(false);
    const [deleteOpen, setDeleteOpen] = useState(false);
-   // const [editOpen, setEditOpen] = useState(false);
+   const [editOpen, setEditOpen] = useState(false);
    const menuRef = useRef<HTMLDivElement>(null);
    const { mutate, isPending } = useDeleteTodo();
 
    function onClose() {
-      // setEditOpen(false);
+      setEditOpen(false);
       setDeleteOpen(false);
    }
 
@@ -28,6 +28,9 @@ export default function TaskItem({ todo }: TaskItemProps) {
             setDeleteOpen(false);
          },
       });
+   }
+   function onSave() {
+      
    }
    useEffect(() => {
       function handleClickOutside(event: MouseEvent) {
@@ -112,7 +115,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
                   <button
                      type="button"
                      onClick={() => {
-                        // setEditOpen(true);
+                        setEditOpen(true);
                         setMenuOpen(false);
                      }}
                      className="
@@ -144,7 +147,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
                   </button>
                </div>
             )}
-            {/* {editOpen && <EditTaskModal task={todo} onClose={onClose} onSave={}/>} */}
+            {editOpen && <EditTaskModal todo={todo} onClose={onClose} onSave={onSave} />}
             {deleteOpen && (
                <DeleteTaskModal
                   task={todo}
