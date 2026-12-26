@@ -30,7 +30,7 @@ export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
       mutate(
          { ...task, task: todoTitle, priority },
          {
-            onSuccess: () => {
+            onSettled: () => {
                onClose();
             },
          },
