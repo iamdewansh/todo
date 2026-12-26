@@ -1,36 +1,40 @@
 import { useEffect, useState } from 'react';
-
 import PrioritySelector from './PrioritySelector';
-
 import type { Task, Priority } from '@/types/tasks';
+import { useEditTodo } from '@/hooks/todo.hooks';
 
 interface EditTaskModalProps {
-   task: Task | null;
+   todo: Task | null;
    onClose: () => void;
-   onSave: (updatedTask: Task) => void;
 }
 
-export default function EditTaskModal({ task, onClose, onSave }: EditTaskModalProps) {
+export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
    const [title, setTitle] = useState('');
    const [priority, setPriority] = useState<Priority>('medium');
+   const { mutate } = useEditTodo();
 
    useEffect(() => {
-      if (!task) return;
+      if (!todo) return;
 
-      setTitle(task.title);
-      setPriority(task.priority);
-   }, [task]);
+      setTitle(todo.task);
+      setPriority(todo.priority);
+   }, []);
 
-   if (!task) return null;
+   if (!todo) return null;
+   const task = todo;
 
    const handleSubmit = () => {
-      if (!title.trim()) return;
+      const todoTitle = title.trim();
+      if (!todoTitle) return;
 
-      onSave({
-         ...task,
-         title,
-         priority,
-      });
+      mutate(
+         { ...task, task: todoTitle, priority },
+         {
+            onSuccess: () => {
+               onClose();
+            },
+         },
+      );
    };
 
    return (
@@ -71,7 +75,7 @@ export default function EditTaskModal({ task, onClose, onSave }: EditTaskModalPr
                   </label>
 
                   <input
-                     value={title}
+                     value={title ?? ''}
                      onChange={(e) => setTitle(e.target.value)}
                      className="
                         h-10 w-full
