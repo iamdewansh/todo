@@ -17,22 +17,47 @@ export default function TaskList() {
    }
    if (isError) {
       let message = 'Something went wrong. Please try again later.';
+      let requiresLogin = false;
+
       if (axios.isAxiosError(error)) {
          const status = error.response?.status;
 
-         if (status === 401) {
-            message = 'Please log in to view your todos';
-         } else if (status === 404) {
-            message = 'Unable to find todos';
-         } else if (!error.response) {
-            message = 'Unable to connect to the server.';
-         } else {
-            message = error.response.data?.message || error.message;
+         switch (status) {
+            case 401:
+               requiresLogin = true;
+               break;
+
+            case 404:
+               message = 'Unable to find todos';
+               break;
+
+            default:
+               message = !error.response
+                  ? 'Unable to connect to the server.'
+                  : error.response.data?.message || error.message;
          }
       } else if (error instanceof Error) {
          message = error.message;
       }
-      return <div className="flex justify-center mt-14">{message}</div>;
+
+      return (
+         <div className="flex justify-center mt-14">
+            {requiresLogin ? (
+               <>
+                  Please
+                  <a
+                     href="http://localhost:4000/auth/google"
+                     className="text-blue-500 hover:text-blue-700 hover:underline mx-1"
+                  >
+                     login
+                  </a>
+                  to view your todos
+               </>
+            ) : (
+               message
+            )}
+         </div>
+      );
    }
 
    if (!data.length) {
