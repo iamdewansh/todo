@@ -136,12 +136,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
                </div>
             )}
             {editOpen && <EditTaskModal todo={todo} onClose={onClose} />}
-            {deleteOpen && (
-               <DeleteTaskModal
-                  task={todo}
-                  onClose={onClose}
-               />
-            )}
+            {deleteOpen && <DeleteTaskModal task={todo} onClose={onClose} />}
          </div>
       </div>
    );
