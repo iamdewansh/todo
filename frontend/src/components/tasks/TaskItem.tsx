@@ -4,7 +4,6 @@ import PriorityBadge from './PriorityBadge';
 import { useEffect, useRef, useState } from 'react';
 import EditTaskModal from './EditTaskModal';
 import DeleteTaskModal from './DeleteTaskModal';
-import { useDeleteTodo } from '@/hooks/todo.hooks';
 
 interface TaskItemProps {
    todo: Task;
@@ -15,19 +14,10 @@ export default function TaskItem({ todo }: TaskItemProps) {
    const [deleteOpen, setDeleteOpen] = useState(false);
    const [editOpen, setEditOpen] = useState(false);
    const menuRef = useRef<HTMLDivElement>(null);
-   const { mutate, isPending } = useDeleteTodo();
 
    function onClose() {
       setEditOpen(false);
       setDeleteOpen(false);
-   }
-
-   function onConfirm() {
-      mutate(Number(todo.id), {
-         onSuccess: () => {
-            setDeleteOpen(false);
-         },
-      });
    }
 
    useEffect(() => {
@@ -149,9 +139,7 @@ export default function TaskItem({ todo }: TaskItemProps) {
             {deleteOpen && (
                <DeleteTaskModal
                   task={todo}
-                  pending={isPending}
                   onClose={onClose}
-                  onConfirm={onConfirm}
                />
             )}
          </div>
