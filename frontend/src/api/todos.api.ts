@@ -6,10 +6,19 @@ const getTodos = async () => {
    return data.data;
 };
 
-const editTodo = async (id: Number) => {
+const editTodo = async (todo: Task) => {
    const { data } = await api.put(
+      `/edit-todo`,
+      { ...todo },
+      { headers: { 'Content-Type': 'application/json' } },
+   );
+   return data;
+};
+
+const toggleTodo = async (id: Number) => {
+   const { data } = await api.patch(
       `/${id}`,
-      { completed: true },
+      { id, completed: true },
       { headers: { 'Content-Type': 'application/json' } },
    );
    return data;
@@ -29,4 +38,4 @@ const createTodo = async ({ task, priority }: Pick<Task, 'task' | 'priority'>) =
    return data;
 };
 
-export { getTodos, editTodo, deleteTodo, createTodo };
+export { getTodos, editTodo, deleteTodo, createTodo, toggleTodo };
