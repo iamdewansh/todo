@@ -1,19 +1,22 @@
 import type { Task } from '@/types/tasks';
+import { useDeleteTodo } from '@/hooks/todo.hooks';
 
 interface DeleteTaskModalProps {
-   task: Task | null;
-   pending: boolean;
+   task: Task;
    onClose: () => void;
-   onConfirm: () => void;
 }
 
-export default function DeleteTaskModal({
-   task,
-   pending,
-   onClose,
-   onConfirm,
-}: DeleteTaskModalProps) {
+export default function DeleteTaskModal({ task, onClose }: DeleteTaskModalProps) {
+   const { mutate, isPending } = useDeleteTodo();
    if (!task) return null;
+
+   function onConfirm() {
+      mutate(Number(task.id), {
+         onSuccess: () => {
+            onClose();
+         },
+      });
+   }
 
    return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
@@ -57,7 +60,7 @@ export default function DeleteTaskModal({
                      disabled:text-muted
                      disabled:opacity-60
                     "
-                  disabled={pending}
+                  disabled={isPending}
                >
                   Delete
                </button>
