@@ -129,7 +129,7 @@ export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
                      disabled:text-muted-foreground
                      disabled:opacity-60
                     "
-                  disabled={true}
+                  disabled={isPending}
                >
                   Save Changes
                </button>
