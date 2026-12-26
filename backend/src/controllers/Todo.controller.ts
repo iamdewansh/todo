@@ -60,7 +60,7 @@ const editTodo = asyncHandler(async (req, res) => {
 	const todoId = req.body?.id;
 	const priority = req.body?.priority;
 	const userId = req.user?.sub;
-console.log(priority);
+
 	if (!task || !priority || !todoId || !userId) {
 		throw new ApiError(403, 'Invalid input');
 	}
