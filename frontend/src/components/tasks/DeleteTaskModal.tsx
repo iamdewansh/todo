@@ -13,7 +13,6 @@ export default function DeleteTaskModal({
    onClose,
    onConfirm,
 }: DeleteTaskModalProps) {
-   console.log(task);
    if (!task) return null;
 
    return (
