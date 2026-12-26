@@ -11,7 +11,7 @@ interface EditTaskModalProps {
 export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
    const [title, setTitle] = useState('');
    const [priority, setPriority] = useState<Priority>('medium');
-   const { mutate } = useEditTodo();
+   const { mutate, isPending } = useEditTodo();
 
    useEffect(() => {
       if (!todo) return;
@@ -62,7 +62,6 @@ export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
             </div>
 
             <div className="space-y-4">
-               {/* Title */}
                <div>
                   <label
                      className="
@@ -90,7 +89,6 @@ export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
                   />
                </div>
 
-               {/* Priority */}
                <div>
                   <label className="flex flex-col gap-2 text-sm font-medium w-fit">
                      Priority
@@ -126,7 +124,12 @@ export default function EditTaskModal({ todo, onClose }: EditTaskModalProps) {
                     font-medium
                     text-primary-foreground
                     hover:bg-primary-hover
+
+                     disabled:cursor-not-allowed
+                     disabled:text-muted-foreground
+                     disabled:opacity-60
                     "
+                  disabled={true}
                >
                   Save Changes
                </button>

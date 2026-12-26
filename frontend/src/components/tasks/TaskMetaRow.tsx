@@ -46,7 +46,7 @@ export default function TaskMetaRow({
 
           disabled:cursor-not-allowed
           disabled:bg-muted
-          disabled:text-muted-foreground
+          disabled:text-muted
           disabled:opacity-60
         "
             onClick={handleSubmit}

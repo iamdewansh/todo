@@ -54,7 +54,7 @@ export default function DeleteTaskModal({
                     text-white
 
                      disabled:cursor-not-allowed
-                     disabled:text-muted-foreground
+                     disabled:text-muted
                      disabled:opacity-60
                     "
                   disabled={pending}
