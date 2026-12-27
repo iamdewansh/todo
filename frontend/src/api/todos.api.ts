@@ -15,10 +15,10 @@ const editTodo = async (todo: Task) => {
    return data;
 };
 
-const toggleTodo = async (id: Number) => {
+const toggleTodoCompletionStatus = async ({ id, status }: { id: Number; status: boolean }) => {
    const { data } = await api.patch(
-      `/${id}`,
-      { id, completed: true },
+      `/toggle-completion-status`,
+      { id, status },
       { headers: { 'Content-Type': 'application/json' } },
    );
    return data;
@@ -38,4 +38,4 @@ const createTodo = async ({ task, priority }: Pick<Task, 'task' | 'priority'>) =
    return data;
 };
 
-export { getTodos, editTodo, deleteTodo, createTodo, toggleTodo };
+export { getTodos, editTodo, deleteTodo, createTodo, toggleTodoCompletionStatus };
