@@ -32,7 +32,7 @@ const addTodo = asyncHandler(async (req, res) => {
 });
 
 const toggleCompletionStatus = asyncHandler(async (req, res) => {
-	const todoId = req.body?.todoId;
+	const todoId = req.body?.id;
 	const status = req.body?.status;
 	const userId = req.user?.sub;
 	if (!todoId || status === undefined || !userId) {
