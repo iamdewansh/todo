@@ -4,21 +4,35 @@ import PriorityBadge from './PriorityBadge';
 import { useEffect, useRef, useState } from 'react';
 import EditTaskModal from './EditTaskModal';
 import DeleteTaskModal from './DeleteTaskModal';
+import { useToggleCompletionStatus } from '@/hooks/todo.hooks';
 
 interface TaskItemProps {
    todo: Task;
 }
 
 export default function TaskItem({ todo }: TaskItemProps) {
-   const [menuOpen, setMenuOpen] = useState(false);
-   const [deleteOpen, setDeleteOpen] = useState(false);
-   const [editOpen, setEditOpen] = useState(false);
+   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+   const [deleteOpen, setDeleteOpen] = useState<boolean>(false);
+   const [editOpen, setEditOpen] = useState<boolean>(false);
    const menuRef = useRef<HTMLDivElement>(null);
+   const [checked, setChecked] = useState<boolean>(todo.completed);
+   const { mutate } = useToggleCompletionStatus();
 
    function onClose() {
       setEditOpen(false);
       setDeleteOpen(false);
    }
+
+   function toggleCompleteStatus() {
+      mutate({ id: Number(todo.id), status: checked });
+   }
+
+   useEffect(() => {
+      if (todo.completed === checked) return;
+      const timer = setTimeout(toggleCompleteStatus, 500);
+
+      return () => clearTimeout(timer);
+   }, [checked]);
 
    useEffect(() => {
       function handleClickOutside(event: MouseEvent) {
@@ -26,11 +40,11 @@ export default function TaskItem({ todo }: TaskItemProps) {
             setMenuOpen(false);
          }
       }
-
       document.addEventListener('mousedown', handleClickOutside);
 
       return () => document.removeEventListener('mousedown', handleClickOutside);
    }, []);
+
    return (
       <div
          className="
@@ -43,7 +57,10 @@ export default function TaskItem({ todo }: TaskItemProps) {
       >
          <input
             type="checkbox"
-            checked={todo.completed}
+            checked={checked}
+            onChange={(e) => {
+               setChecked(e.target.checked);
+            }}
             className="
           mt-1
           h-4 w-4
@@ -51,14 +68,13 @@ export default function TaskItem({ todo }: TaskItemProps) {
           border-border
           bg-surface-input
         "
-            readOnly
          />
 
          <div className="flex-1">
             <p
                className={`
             text-sm
-            ${todo.completed ? 'text-muted line-through' : 'text-foreground'}
+            ${checked ? 'text-muted line-through' : 'text-foreground'}
           `}
             >
                {todo.task}
