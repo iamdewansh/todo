@@ -48,10 +48,27 @@ const toggleCompletionStatus = asyncHandler(async (req, res) => {
 
 const deleteTodo = asyncHandler(async (req, res) => {
 	const todoId = req.body?.todoId;
-	if (!todoId) {
+	const userId = req.user?.sub;
+	if (!todoId || !userId) {
 		throw new ApiError(400, 'Invalid request');
 	}
-	await pool.query(`delete from public.todos where id = $1`, [todoId]);
+	await pool.query(`delete from public.todos where id = $1 and owner = $2`, [
+		todoId,
+		userId,
+	]);
+	return new ApiResponse(200, null, 'todo removed successfully').send(res);
+});
+
+const deleteMultipleTodos = asyncHandler(async (req, res) => {
+	const todoIds = req.body?.todoIds;
+	const userId = req.user?.sub;
+	if (!todoIds.length || !userId) {
+		throw new ApiError(400, 'Invalid request');
+	}
+	await pool.query(
+		`delete from public.todos where id = ANY($1) and owner = $2`,
+		[todoIds, userId],
+	);
 	return new ApiResponse(200, null, 'todo removed successfully').send(res);
 });
 
@@ -71,4 +88,11 @@ const editTodo = asyncHandler(async (req, res) => {
 	return new ApiResponse(200, null, 'Task updated').send(res);
 });
 
-export { viewTodos, addTodo, toggleCompletionStatus, deleteTodo, editTodo };
+export {
+	viewTodos,
+	addTodo,
+	toggleCompletionStatus,
+	deleteTodo,
+	editTodo,
+	deleteMultipleTodos,
+};
