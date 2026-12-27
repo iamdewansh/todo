@@ -1,4 +1,10 @@
-import { createTodo, deleteTodo, editTodo, getTodos } from '@/api/todos.api.ts';
+import {
+   createTodo,
+   deleteTodo,
+   editTodo,
+   getTodos,
+   toggleTodoCompletionStatus,
+} from '@/api/todos.api.ts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 
@@ -50,4 +56,10 @@ const useEditTodo = () => {
    });
 };
 
-export { useTodos, useCreateTodo, useDeleteTodo, useEditTodo };
+const useToggleCompletionStatus = () => {
+   return useMutation({
+      mutationFn: toggleTodoCompletionStatus,
+   });
+};
+
+export { useTodos, useCreateTodo, useDeleteTodo, useEditTodo, useToggleCompletionStatus };
