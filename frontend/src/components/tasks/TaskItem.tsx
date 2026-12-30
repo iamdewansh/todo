@@ -73,7 +73,6 @@ export default function TaskItem({ todo }: TaskItemProps) {
          <div className="flex-1">
             <p
                className={`
-            text-sm
             ${checked ? 'text-muted line-through' : 'text-foreground'}
           `}
             >
