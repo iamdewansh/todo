@@ -1,5 +1,6 @@
 import {
    createTodo,
+   deleteMultipleTodos,
    deleteTodo,
    editTodo,
    getTodos,
@@ -45,6 +46,16 @@ const useDeleteTodo = () => {
       },
    });
 };
+const useDeleteMultipleTodos = () => {
+   const queryClient = useQueryClient();
+
+   return useMutation({
+      mutationFn: deleteMultipleTodos,
+      onSuccess: () => {
+         queryClient.invalidateQueries({ queryKey: ['todos'] });
+      },
+   });
+};
 
 const useEditTodo = () => {
    const queryClient = useQueryClient();
@@ -57,9 +68,20 @@ const useEditTodo = () => {
 };
 
 const useToggleCompletionStatus = () => {
+   const queryClient = useQueryClient();
    return useMutation({
       mutationFn: toggleTodoCompletionStatus,
+      onSuccess: () => {
+         queryClient.invalidateQueries({ queryKey: ['todos'] });
+      },
    });
 };
 
-export { useTodos, useCreateTodo, useDeleteTodo, useEditTodo, useToggleCompletionStatus };
+export {
+   useTodos,
+   useCreateTodo,
+   useDeleteTodo,
+   useEditTodo,
+   useToggleCompletionStatus,
+   useDeleteMultipleTodos,
+};
