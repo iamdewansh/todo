@@ -3,7 +3,6 @@ import type { Task } from '@/types/tasks';
 
 const getTodos = async () => {
    const { data } = await api.get('/get-todos');
-   // console.log(data);
    return data.data;
 };
 
@@ -44,7 +43,7 @@ const deleteMultipleTodos = async (ids: Number[]) => {
 };
 
 const createTodo = async ({ task, priority }: Pick<Task, 'task' | 'priority'>) => {
-   const { data } = await api.post('/add-todo', { task, priority, false: Boolean });
+   const { data } = await api.post('/add-todo', { task, priority });
    return data;
 };
 
