@@ -1,19 +1,14 @@
 import { useDeleteMultipleTodos, useTodos } from '@/hooks/todo.hooks';
-import type { Task } from '@/types/tasks';
-
-type Filter = 'all' | 'active' | 'completed';
-
-interface TaskFilterBarProps {
-   filter: Filter;
-   onFilterChange: (filter: Filter) => void;
-}
+import { useTodoStore } from '@/store/todo.store';
+import type { Filter, Task } from '@/types/tasks';
 
 const filters: Filter[] = ['all', 'active', 'completed'];
 
-export default function TaskFilterBar({ filter, onFilterChange }: TaskFilterBarProps) {
+export default function TaskFilterBar() {
    const { data } = useTodos();
    const { mutate } = useDeleteMultipleTodos();
-
+   const filter = useTodoStore((state) => state.filter);
+   const setFilter = useTodoStore((state) => state.setFilter);
    if (!data) return;
 
    function taskInfo() {
@@ -50,7 +45,7 @@ export default function TaskFilterBar({ filter, onFilterChange }: TaskFilterBarP
             {filters.map((item) => (
                <button
                   key={item}
-                  onClick={() => onFilterChange(item)}
+                  onClick={() => setFilter(item)}
                   className={`
               rounded-md
               px-3 py-2
