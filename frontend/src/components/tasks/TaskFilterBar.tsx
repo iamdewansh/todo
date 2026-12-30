@@ -1,22 +1,42 @@
+import { useDeleteMultipleTodos, useTodos } from '@/hooks/todo.hooks';
+import type { Task } from '@/types/tasks';
+
 type Filter = 'all' | 'active' | 'completed';
 
 interface TaskFilterBarProps {
    filter: Filter;
    onFilterChange: (filter: Filter) => void;
-   remainingCount: number;
-   completedCount: number;
-   onClearCompleted: () => void;
 }
 
 const filters: Filter[] = ['all', 'active', 'completed'];
 
-export default function TaskFilterBar({
-   filter,
-   onFilterChange,
-   remainingCount,
-   completedCount,
-   onClearCompleted,
-}: TaskFilterBarProps) {
+export default function TaskFilterBar({ filter, onFilterChange }: TaskFilterBarProps) {
+   const { data } = useTodos();
+   const { mutate } = useDeleteMultipleTodos();
+
+   if (!data) return;
+
+   function taskInfo() {
+      let completedTaskIds: number[] = [];
+      let pendingTaskCount = 0;
+      data.map((t: Task) => {
+         if (t.completed) {
+            completedTaskIds.push(Number(t.id));
+         } else {
+            ++pendingTaskCount;
+         }
+      });
+      return {
+         completedTaskIds,
+         pendingTaskCount,
+      };
+   }
+
+   function onClearCompleted() {
+      const ids = taskInfo().completedTaskIds;
+      mutate(ids);
+   }
+
    return (
       <div
          className="
@@ -59,17 +79,16 @@ export default function TaskFilterBar({
           md:gap-6
         "
          >
-            <span className="text-muted">Remaining: {remainingCount}</span>
+            <span className="text-muted">Pending: {taskInfo().pendingTaskCount}</span>
 
             <button
                onClick={onClearCompleted}
-               disabled={completedCount === 0}
+               disabled={taskInfo().completedTaskIds.length === 0}
                className="
-            text-muted
-            hover:text-foreground
-            disabled:cursor-not-allowed
-            disabled:opacity-50
-          "
+               text-muted
+               enabled:hover:text-foreground
+               disabled:cursor-not-allowed
+               "
             >
                Clear Completed
             </button>
