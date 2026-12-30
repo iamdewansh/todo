@@ -60,7 +60,7 @@ export default function TaskFilterBar({ filter, onFilterChange }: TaskFilterBarP
 
               ${
                  filter === item
-                    ? 'bg-surface-elevated text-foreground border border-border'
+                    ? 'bg-surface-elevated text-foreground'
                     : 'text-muted hover:bg-surface-hover'
               }
             `}
